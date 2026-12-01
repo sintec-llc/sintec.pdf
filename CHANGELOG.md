@@ -3,6 +3,15 @@
 User-visible changes in Sintec.PDF, newest first. Our versions are independent of upstream
 PdfCraft's; each entry says which upstream version the code is based on.
 
+## 0.4.1 — based on upstream PdfCraft v0.21.1
+
+Restores two features that were lost when 0.4.0 moved to the new base.
+
+- **Export to Excel (.xlsx)** is back in File ▸ Export (one worksheet per page, tables as cells,
+  numbers, amounts, percentages and dates as values).
+- **Pages panel ▸ Export to…** is back: the selected pages as Word, Excel, HTML, RTF, images or
+  text; the file name says which pages ("report (p. 2, 5-7).docx").
+
 ## 0.4.0 — based on upstream PdfCraft v0.21.1 (main `d749fd806`, one commit after the tag)
 
 This release moves the base from upstream v0.9.0 to v0.21.1 and carries our features onto it.
