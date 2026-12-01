@@ -1086,7 +1086,8 @@ impl PdfCraftApp {
         let stem = doc.name.trim_end_matches(".pdf").trim_end_matches(".PDF").to_string();
         let ext = format.extension();
         let folder = doc.path.clone();
-        let bytes = doc.export_office(format);
+        // Excel sheets are named in the interface language ("Страница 1").
+        let bytes = doc.export_office_named(format, tl!("Page"));
         #[cfg(not(target_arch = "wasm32"))]
         {
             let write = move |app: &mut Self, path: std::path::PathBuf| match crate::editing::write_atomically(&path.to_string_lossy(), &bytes) {
