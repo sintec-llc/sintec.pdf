@@ -18,6 +18,7 @@ fn gpu() -> std::sync::MutexGuard<'static, ()> {
 }
 
 mod accessibility;
+mod page_export;
 mod actions;
 mod animate;
 mod attach_picker_target;

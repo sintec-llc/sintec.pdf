@@ -210,6 +210,23 @@ pub(super) fn pages(
                     view.pending_action = Some(crate::canvas::ViewAction::ExtractSaveAs);
                     ui.close();
                 }
+                ui.menu_button(tl!("Export to"), |ui| {
+                    use crate::canvas::PageExport;
+                    use pdfcraft_engine::compare::OfficeFormat as F;
+                    for (label, target) in [
+                        (tl!("Word (.docx)…"), PageExport::Office(F::Docx)),
+                        (tl!("Excel (.xlsx)…"), PageExport::Office(F::Xlsx)),
+                        (tl!("HTML…"), PageExport::Office(F::Html)),
+                        (tl!("RTF…"), PageExport::Office(F::Rtf)),
+                        (tl!("Image…"), PageExport::Image),
+                        (tl!("Text…"), PageExport::Text),
+                    ] {
+                        if ui.button(label).clicked() {
+                            view.pending_action = Some(crate::canvas::ViewAction::ExportPages(target));
+                            ui.close();
+                        }
+                    }
+                });
                 if ui.button(tl!("Split document…")).clicked() {
                     if view.selected.is_empty() {
                         view.select_pages(&[i]);

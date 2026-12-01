@@ -392,9 +392,23 @@ impl crate::Document {
 
     /// [`Self::export_office_checked`] with the word Excel sheets are named with.
     pub fn export_office_checked_named(&self, format: OfficeFormat, page_label: &str) -> OfficeExport {
+        self.export_office_checked_pages(format, page_label, None)
+    }
+
+    /// Sintec.PDF: [`Document::export_office_named`] for some pages only (0-based, in the order
+    /// given; pages past the end are skipped). `None` exports every page.
+    pub fn export_office_pages(&self, format: OfficeFormat, page_label: &str, only: Option<&[usize]>) -> Vec<u8> {
+        self.export_office_checked_pages(format, page_label, only).bytes
+    }
+
+    fn export_office_checked_pages(&self, format: OfficeFormat, page_label: &str, only: Option<&[usize]>) -> OfficeExport {
         // RTF, Excel and Markdown leave pictures out.
-        let (pages, truncated_pages) =
+        let (mut pages, truncated_pages) =
             self.export_pages_checked(!matches!(format, OfficeFormat::Rtf | OfficeFormat::Markdown | OfficeFormat::Xlsx), MAX_EXPORT_IMAGE_BYTES);
+        if let Some(only) = only {
+            let mut all: Vec<Option<_>> = pages.into_iter().map(Some).collect();
+            pages = only.iter().filter_map(|&i| all.get_mut(i).and_then(Option::take)).collect();
+        }
         let title = self.info.title.clone().unwrap_or_else(|| self.name.trim_end_matches(".pdf").to_string());
         // Word and HTML name the document's language (`/Lang`), so spelling is checked in it.
         let language = self.initial_view().language;

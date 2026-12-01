@@ -550,8 +550,14 @@ impl PdfCraftApp {
                 };
                 self.apply_edit(Edit::RemoveMarks { kind });
             }
-            "export.image" => self.dialog = Some(Dialog::Export(crate::export_ui::ExportKind::Image)),
-            "export.text" => self.dialog = Some(Dialog::Export(crate::export_ui::ExportKind::Text)),
+            "export.image" => {
+                self.export_draft.selection = None;
+                self.dialog = Some(Dialog::Export(crate::export_ui::ExportKind::Image));
+            }
+            "export.text" => {
+                self.export_draft.selection = None;
+                self.dialog = Some(Dialog::Export(crate::export_ui::ExportKind::Text));
+            }
             "ocr.recognize" => self.dialog = Some(Dialog::RecognizeText),
             "ocr.enhance" => self.dialog = Some(Dialog::EnhanceScan),
             "page.scan" => self.start_scan(),
@@ -571,7 +577,10 @@ impl PdfCraftApp {
                     self.choose_right_panel(Some(crate::RightPanel::Search));
                 }
             }
-            "export.all_images" => self.dialog = Some(Dialog::Export(crate::export_ui::ExportKind::AllImages)),
+            "export.all_images" => {
+                self.export_draft.selection = None;
+                self.dialog = Some(Dialog::Export(crate::export_ui::ExportKind::AllImages));
+            }
             "edit.text" => {
                 self.quick_tool = crate::QuickTool::AddText;
                 self.left = crate::LeftPanel::Tool("edit");

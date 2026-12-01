@@ -580,6 +580,15 @@ impl PdfCraftApp {
             }
             Some(crate::canvas::ViewAction::Extract) => self.open_extract_dialog(),
             Some(crate::canvas::ViewAction::ExtractSaveAs) => self.extract_save_as(),
+            Some(crate::canvas::ViewAction::ExportPages(crate::canvas::PageExport::Office(format))) => self.export_selected_pages(format),
+            Some(crate::canvas::ViewAction::ExportPages(kind)) => {
+                let mut pages = self.views[i].target_pages();
+                pages.sort_unstable();
+                pages.dedup();
+                self.export_draft.selection = Some(pages);
+                let kind = if kind == crate::canvas::PageExport::Image { crate::export_ui::ExportKind::Image } else { crate::export_ui::ExportKind::Text };
+                self.dialog = Some(crate::Dialog::Export(kind));
+            }
             Some(crate::canvas::ViewAction::Split) => self.dialog = Some(crate::Dialog::Split),
             Some(crate::canvas::ViewAction::SplitBeforeSelected) => {
                 self.split_draft.mode = crate::SplitMode::Selection;

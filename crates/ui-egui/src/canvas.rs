@@ -839,6 +839,14 @@ pub struct DocView {
     slow_pages: HashSet<usize>,
 }
 
+/// Sintec.PDF: what Pages ▸ Export to makes of the selected pages.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PageExport {
+    Office(pdfcraft_engine::compare::OfficeFormat),
+    Image,
+    Text,
+}
+
 /// Organize-toolbar actions that need the app (file pickers, new tabs, dialogs).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ViewAction {
@@ -852,6 +860,8 @@ pub enum ViewAction {
     Extract,
     /// Sintec.PDF: save the selected pages as a new PDF file (Save As).
     ExtractSaveAs,
+    /// Sintec.PDF: Pages panel ▸ Export to: the selected pages in another format.
+    ExportPages(PageExport),
     Split,
     /// Split before each selected page: opens Split on that mode.
     SplitBeforeSelected,
